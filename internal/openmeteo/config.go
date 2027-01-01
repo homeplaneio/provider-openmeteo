@@ -33,9 +33,8 @@ import (
 const defaultConfigName = "cloud"
 
 // A KubeConfigSource resolves the location and polling cadence from the
-// ClusterProviderConfig. Open-Meteo needs no credentials, so unlike the
-// other cloud providers there is no secret to read — the config spec is
-// the whole configuration.
+// ClusterProviderConfig. Open-Meteo needs no credentials, so there is no
+// secret to read — the config spec is the whole configuration.
 type KubeConfigSource struct {
 	kube client.Client
 }
