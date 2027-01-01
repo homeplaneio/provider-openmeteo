@@ -1,0 +1,17 @@
+name: Backport
+
+on:
+  # NOTE: pull_request_target runs only when a PR is closed, filtered down to
+  # merged PRs in the reusable workflow. No repo scripts are invoked, so this
+  # is safe even though it runs with write access.
+  pull_request_target:
+    types: [closed]
+
+jobs:
+  backport:
+    uses: homeplaneio/homeplane-build/.github/workflows/provider-backport.yml@main
+    permissions:
+      contents: write
+      pull-requests: write
+    with:
+      mode: merge
