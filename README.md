@@ -19,13 +19,18 @@ forecast API** (no API key, no account). Part of
   forecast. Units are Open-Meteo's defaults and stay that way: **°C, km/h,
   hPa, mm**.
 
-## No authentication
+## How it works
 
-Open-Meteo's non-commercial tier is free and keyless. The provider's
-configuration is just the location and the polling cadence — there is no
-credentials secret at all.
+Open-Meteo's non-commercial tier is free and keyless, so there is no
+credentials secret — the configuration is just the location and the
+polling cadence. The provider only ever reads; there is nothing to write
+back.
 
-## The published device
+The configured location is the one published device. Its
+`homeplane.io/id` / `homeplane.io/address` is the stable `"<lat>,<lon>"`
+of the location (also the `Weather` MR's external-name),
+`homeplane.io/model` is `Open-Meteo`, and `homeplane.io/name` is the
+configured location name (default `home`). A claim selects it with:
 
 ```yaml
 spec:
@@ -34,10 +39,32 @@ spec:
       device.attributes["homeplane.io"].kind == "weather"
 ```
 
-The device's `homeplane.io/id` / `homeplane.io/address` is the stable
-`"<lat>,<lon>"` of the configured location (also the MR external-name),
-`homeplane.io/model` is `Open-Meteo`, and `homeplane.io/name` is the
-configured location name (default `home`).
+Each poll writes the flat contract payload into the claim, matching the
+MR's `status.atProvider`:
+
+```json
+{
+  "kind": "weather",
+  "address": "49.85,8.63",
+  "condition": "rainy",
+  "temperature": 11.4,
+  "humidity": 82,
+  "pressure": 1007.2,
+  "windSpeed": 14.8,
+  "windBearing": 230,
+  "forecastDaily": [
+    {
+      "time": "2026-12-18",
+      "condition": "rainy",
+      "temperature": 12.3,
+      "templow": 6.1,
+      "precipitation": 4.2,
+      "precipitationProbability": 85,
+      "windSpeed": 22.7
+    }
+  ]
+}
+```
 
 ## Installation
 
@@ -46,7 +73,7 @@ configured location name (default `home`).
 Add an `Integration` for the provider:
 
 ```yaml
-apiVersion: homeplane.io/v1alpha1
+apiVersion: install.homeplane.io/v1alpha1
 kind: Integration
 metadata:
   name: openmeteo
@@ -102,45 +129,15 @@ spec:
   forecastDays: 7       # daily entries, today included (1-16)
 ```
 
-## Status / claim data
-
-The flat contract payload (claim `data`, matching the MR
-`status.atProvider`):
-
-```json
-{
-  "kind": "weather",
-  "address": "49.85,8.63",
-  "condition": "rainy",
-  "temperature": 11.4,
-  "humidity": 82,
-  "pressure": 1007.2,
-  "windSpeed": 14.8,
-  "windBearing": 230,
-  "forecastDaily": [
-    {
-      "time": "2026-12-18",
-      "condition": "rainy",
-      "temperature": 12.3,
-      "templow": 6.1,
-      "precipitation": 4.2,
-      "precipitationProbability": 85,
-      "windSpeed": 22.7
-    }
-  ]
-}
-```
-
 ## Notes
 
 - While the API is unreachable the last snapshot is carried forward
   (stale weather beats no weather) with the `Reachable` condition flipped
   to `False` and the fetch error in its message.
-- The provider only ever **reads** from Open-Meteo; there is nothing to
-  write. Respect the upstream fair-use policy — the default poll rate is
-  ~96 calls/day.
+- Respect the upstream fair-use policy — the default poll rate is ~96
+  calls/day.
 - Hourly forecasts and more variables (UV index, apparent temperature,
-  …) are deliberately not modeled yet; the daily forecast is what the
+  …) are deliberately not modeled; the daily forecast is what the
   homeplane UI's weather card renders.
 
 ## License
