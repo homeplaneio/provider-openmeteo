@@ -1,0 +1,16 @@
+# The configured location's weather, observe-only. The external-name is
+# the location's "<lat>,<lon>" device address (see the DRA ResourceSlice).
+# On the homeplane platform this MR is composed from a Weather XR via the
+# device claim — this standalone form is for development.
+apiVersion: openmeteo.homeplane.io/v1alpha1
+kind: Weather
+metadata:
+  name: home
+  namespace: default
+  annotations:
+    crossplane.io/external-name: "49.85,8.63"
+spec:
+  forProvider: {}
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: cloud

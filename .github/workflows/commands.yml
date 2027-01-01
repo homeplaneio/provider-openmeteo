@@ -1,0 +1,12 @@
+name: Comment Commands
+
+on: issue_comment
+
+jobs:
+  backport:
+    uses: homeplaneio/homeplane-build/.github/workflows/provider-backport.yml@main
+    permissions:
+      contents: write
+      pull-requests: write
+    with:
+      mode: command

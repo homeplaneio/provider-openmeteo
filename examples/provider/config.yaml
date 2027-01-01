@@ -1,0 +1,15 @@
+# Open-Meteo is free and needs no API key, so there are no credentials —
+# the config is just the location to fetch weather for and the polling
+# cadence. The upstream model updates roughly every 15 minutes, so the
+# default pollSeconds of 900 tracks it without wasted calls.
+apiVersion: openmeteo.homeplane.io/v1alpha1
+kind: ClusterProviderConfig
+metadata:
+  name: cloud
+spec:
+  location:
+    name: home
+    latitude: 49.85
+    longitude: 8.63
+  pollSeconds: 900
+  forecastDays: 7

@@ -1,0 +1,19 @@
+apiVersion: meta.pkg.crossplane.io/v1alpha1
+kind: Provider
+metadata:
+  name: provider-openmeteo
+  annotations:
+    meta.crossplane.io/maintainer: Homeplane Maintainers
+    meta.crossplane.io/source: github.com/homeplane-io/provider-openmeteo
+    meta.crossplane.io/license: Apache-2.0
+    meta.crossplane.io/description: |
+      Crossplane provider for weather data from the free Open-Meteo
+      forecast API (api.open-meteo.com — no API key, no account). The
+      configured location is published as a weather ResourceSlice and
+      reconciled as an observe-only Weather managed resource: current
+      conditions (Home Assistant condition names derived from the WMO
+      weather code) plus a daily forecast, polled every 15 minutes by
+      default. Cloud-only: outbound HTTPS, no hostNetwork, no credentials.
+spec:
+  capabilities:
+    - safe-start

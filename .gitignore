@@ -1,0 +1,19 @@
+# Build output
+/_output/
+/cluster/images/*/bin/
+cover.out
+coverage.txt
+
+# Go
+/vendor/
+/.vendor-new/
+
+# Tool caches
+/.cache/
+/.work/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

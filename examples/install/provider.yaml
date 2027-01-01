@@ -1,0 +1,9 @@
+# The provider talks only to the Open-Meteo API (api.open-meteo.com) over
+# outbound HTTPS — no hostNetwork, no LAN requirements, no API key, runs
+# anywhere with internet egress.
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: provider-openmeteo
+spec:
+  package: ghcr.io/homeplaneio/provider-openmeteo:v0.1.0

@@ -1,0 +1,20 @@
+name: Tag
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. v0.1.0)'
+        required: true
+      message:
+        description: 'Tag message'
+        required: true
+
+jobs:
+  tag:
+    uses: homeplaneio/homeplane-build/.github/workflows/provider-tag.yml@main
+    permissions:
+      contents: write
+    with:
+      version: ${{ inputs.version }}
+      message: ${{ inputs.message }}
