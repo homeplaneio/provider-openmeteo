@@ -3,9 +3,8 @@
 #
 # Deviation from crossplane/provider-template: the upstream template drives
 # everything through the crossplane/build git submodule (makelib). This
-# repository lives inside the homeplane mono-repo, so it uses a small
-# self-contained Makefile with the same entry points (reviewable, generate,
-# lint, test, build, xpkg.build).
+# repository uses a small self-contained Makefile with the same entry
+# points (reviewable, generate, lint, test, build, xpkg.build).
 
 PROJECT_NAME := provider-openmeteo
 VERSION ?= v0.1.0
